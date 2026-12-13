@@ -99,7 +99,7 @@ void function(float a, float b)
 
 정확히 일치하는 함수가 없으면 C++에서는 표준변환을 통해 일치하는 함수를 찾으려 합니다.  
 자세한 설명은 링크로 대체하겠습니다.  
-[C++ 형변환]({{ "cpp/TypeConversion/" | relative_url }}){: target="_blank"}
+[C++ 형변환]({% link _posts/cpp/cpp/2024-05-12-CPP-TypeConversion.md %}){: target="_blank"}
 
 이때 표준변환 등으로 일치하는 함수가 2개 이상이라면 컴파일 오류가 발생합니다.
 

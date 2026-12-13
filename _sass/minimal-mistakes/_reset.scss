@@ -1,3 +1,7 @@
+@use "sass:color";
+@use "variables";
+@use "layout";
+
 /* ==========================================================================
    STYLE RESETS
    ========================================================================== */
@@ -7,18 +11,18 @@
 html {
   /* apply a natural box layout model to all elements */
   box-sizing: border-box;
-  background-color: $background-color;
+  background-color: variables.$background-color;
   font-size: 13px;                    // Default 16px;
 
-  @include breakpoint($medium) {
+  @include layout.breakpoint(variables.$medium) {
     font-size: 13px;                  // Default 18px;
   }
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     font-size: 15px;                  // Default 20px;
   }
 
-  @include breakpoint($x-large) {
+  @include layout.breakpoint(variables.$x-large) {
     font-size: 17px;                  // Default 22px;
   }
 
@@ -75,14 +79,10 @@ audio:not([controls]) {
 }
 
 a {
-  color: mix(#000, $link-color-visited, 50%); //defalut: $link-color;
+  color: color.mix(#000, variables.$link-color-visited, 50%); //defalut: $link-color;
 }
 
 /* Apply focus state */
-
-a:focus {
-  @extend %tab-focus;
-}
 
 /* Remove outline from links */
 

@@ -1,3 +1,7 @@
+@use "sass:color";
+@use "variables";
+@use "layout";
+
 /* ==========================================================================
    BASE ELEMENTS
    ========================================================================== */
@@ -11,8 +15,8 @@ html {
 body {
   margin: 0;
   padding: 0;
-  color: $text-color;
-  font-family: $global-font-family;
+  color: variables.$text-color;
+  font-family: variables.$global-font-family;
   line-height: 1.5;
 
   &.overflow--hidden {
@@ -29,44 +33,44 @@ h5,
 h6 {
   margin: 2em 1 0.5em;
   line-height: 1.0;
-  font-family: $header-font-family;
+  font-family: variables.$header-font-family;
   font-weight: bold;
 }
 
 h1 {
   margin-top: 0;
-  font-size: $h-size-1;
-  color: mix(#fff, $primary-color, 60%);
+  font-size: variables.$h-size-1;
+  color: color.mix(#fff, variables.$primary-color, 60%);
 }
 
 h2 {
-  font-size: $h-size-2;
-  color: mix(#fff, $primary-color, 60%);
+  font-size: variables.$h-size-2;
+  color: color.mix(#fff, variables.$primary-color, 60%);
 }
 
 h3 {
-  font-size: $h-size-3;
-  color: mix(#fff, $primary-color, 60%);
+  font-size: variables.$h-size-3;
+  color: color.mix(#fff, variables.$primary-color, 60%);
 }
 
 h4 {
-  font-size: $h-size-4;
-  color: mix(#fff, $primary-color, 60%);
+  font-size: variables.$h-size-4;
+  color: color.mix(#fff, variables.$primary-color, 60%);
 }
 
 h5 {
-  font-size: $h-size-5;
-  color: mix(#fff, $primary-color, 60%);
+  font-size: variables.$h-size-5;
+  color: color.mix(#fff, variables.$primary-color, 60%);
 }
 
 h6 {
-  font-size: $h-size-6;
-  color: mix(#fff, $primary-color, 60%);
+  font-size: variables.$h-size-6;
+  color: color.mix(#fff, variables.$primary-color, 60%);
 }
 
 small,
 .small {
-  font-size: $type-size-6;
+  font-size: variables.$type-size-6;
 }
 
 p {
@@ -76,7 +80,7 @@ p {
 u,
 ins {
   text-decoration: none;
-  border-bottom: 1px solid $text-color;
+  border-bottom: 1px solid variables.$text-color;
   a {
     color: inherit;
   }
@@ -107,7 +111,7 @@ abbr[title],
 abbr[data-original-title] {
   text-decoration: none;
   cursor: help;
-  border-bottom: 1px dotted $text-color;
+  border-bottom: 1px dotted variables.$text-color;
 }
 
 /* blockquotes */
@@ -117,7 +121,7 @@ blockquote {
   padding-left: 1em;
   padding-right: 1em;
   font-style: italic;
-  border-left: 0.25em solid $primary-color;
+  border-left: 0.25em solid variables.$primary-color;
 
   cite {
     font-style: italic;
@@ -133,25 +137,16 @@ blockquote {
 
 a {
   text-decoration: none; /* 게시글 밑줄 제거 */
-  &:focus {
-    @extend %tab-focus;
-  }
 
   &:visited {
-    color: $link-color-visited;
+    color: variables.$link-color-visited;
   }
 
   &:hover {
     text-decoration: underline;
-    color: $link-color-hover;
+    color: variables.$link-color-hover;
     outline: 0;
   }
-}
-
-/* buttons */
-
-button:focus {
-  @extend %tab-focus;
 }
 
 /* code */
@@ -161,7 +156,7 @@ code,
 kbd,
 samp,
 pre {
-  font-family: $monospace;
+  font-family: variables.$monospace;
 }
 
 pre {
@@ -174,7 +169,7 @@ hr {
   display: block;
   margin: 1em 0;
   border: 0;
-  border-top: 1px solid $border-color;
+  border-top: 1px solid variables.$border-color;
 }
 
 /* lists */
@@ -213,9 +208,9 @@ figure {
 
   img {
     width: 100%;
-    border-radius: $border-radius;
-    -webkit-transition: $global-transition;
-    transition: $global-transition;
+    border-radius: variables.$border-radius;
+    -webkit-transition: variables.$global-transition;
+    transition: variables.$global-transition;
   }
 
   > a {
@@ -225,7 +220,7 @@ figure {
   &.half {
     > a,
     > img {
-      @include breakpoint($small) {
+      @include layout.breakpoint(variables.$small) {
         width: calc(50% - 0.5em);
       }
     }
@@ -238,7 +233,7 @@ figure {
   &.third {
     > a,
     > img {
-      @include breakpoint($small) {
+      @include layout.breakpoint(variables.$small) {
         width: calc(33.3333% - 0.5em);
       }
     }
@@ -253,16 +248,16 @@ figure {
 
 figcaption {
   margin-bottom: 0.5em;
-  color: $muted-text-color;
-  font-family: $caption-font-family;
-  font-size: $type-size-6;
+  color: variables.$muted-text-color;
+  font-family: variables.$caption-font-family;
+  font-size: variables.$type-size-6;
 
   a {
-    -webkit-transition: $global-transition;
-    transition: $global-transition;
+    -webkit-transition: variables.$global-transition;
+    transition: variables.$global-transition;
 
     &:hover {
-      color: $link-color-hover;
+      color: variables.$link-color-hover;
     }
   }
 }
@@ -342,6 +337,6 @@ input[type="submit"],
 .btn,
 .highlight,
 .archive__item-teaser {
-  -webkit-transition: $global-transition;
-  transition: $global-transition;
+  -webkit-transition: variables.$global-transition;
+  transition: variables.$global-transition;
 }

@@ -1,12 +1,18 @@
+@use "sass:color";
+@use "sass:math";
+
+@use "variables";
+
 /* ==========================================================================
    MIXINS
    ========================================================================== */
 
-%tab-focus {
+button:focus,
+a:focus {
   /* Default*/
-  outline: thin dotted $focus-color;
+  outline: thin dotted variables.$focus-color;
   /* Webkit*/
-  outline: 5px auto $focus-color;
+  outline: 5px auto variables.$focus-color;
   outline-offset: -2px;
 }
 
@@ -14,8 +20,8 @@
    em function
    ========================================================================== */
 
-@function em($target, $context: $doc-font-size) {
-  @return ($target / $context) * 1em;
+@function em($target, $context: variables.$doc-font-size) {
+  @return math.div($target, $context) * 1em;
 }
 
 
@@ -59,33 +65,37 @@
 
 @function yiq-is-light(
   $color,
-  $threshold: $yiq-contrasted-threshold
+  $threshold: variables.$yiq-contrasted-threshold
 ) {
-  $red: red($color);
-  $green: green($color);
-  $blue: blue($color);
+  $red: color.channel($color, 'red', $space: rgb);
+  $green: color.channel($color, 'green', $space: rgb);
+  $blue: color.channel($color, 'blue', $space: rgb);
 
-  $yiq: (($red*299)+($green*587)+($blue*114))/1000;
+  $yiq: math.div($red * 299 + $green * 587 + $blue * 114, 1000);
 
-  @if $yiq-debug { @debug $yiq, $threshold; }
+  @if variables.$yiq-debug { @debug $yiq, $threshold; }
 
-  @return if($yiq >= $threshold, true, false);
+  @return $yiq >= $threshold;
 }
 
 @function yiq-contrast-color(
   $color,
-  $dark: $yiq-contrasted-dark-default,
-  $light: $yiq-contrasted-light-default,
-  $threshold: $yiq-contrasted-threshold
+  $dark: variables.$yiq-contrasted-dark-default,
+  $light: variables.$yiq-contrasted-light-default,
+  $threshold: variables.$yiq-contrasted-threshold
 ) {
-  @return if(yiq-is-light($color, $threshold), $yiq-contrasted-dark-default, $yiq-contrasted-light-default);
+  @if yiq-is-light($color, $threshold) {
+    @return variables.$yiq-contrasted-dark-default;
+  }
+
+  @return variables.$yiq-contrasted-light-default;
 }
 
 @mixin yiq-contrasted(
   $background-color,
-  $dark: $yiq-contrasted-dark-default,
-  $light: $yiq-contrasted-light-default,
-  $threshold: $yiq-contrasted-threshold
+  $dark: variables.$yiq-contrasted-dark-default,
+  $light: variables.$yiq-contrasted-light-default,
+  $threshold: variables.$yiq-contrasted-threshold
 ) {
   background-color: $background-color;
   color: yiq-contrast-color($background-color, $dark, $light, $threshold);

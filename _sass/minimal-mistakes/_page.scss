@@ -1,21 +1,26 @@
+@use "sass:color";
+@use "mixins";
+@use "variables";
+@use "layout";
+
 /* ==========================================================================
    SINGLE PAGE/POST
    ========================================================================== */
 
 #main {
-  @include clearfix;
+  @include mixins.clearfix;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1em;
   padding-right: 1em;
-  -webkit-animation: $intro-transition;
-  animation: $intro-transition;
+  -webkit-animation: variables.$intro-transition;
+  animation: variables.$intro-transition;
   max-width: 100%;
   -webkit-animation-delay: 0.15s;
   animation-delay: 0.15s;
 
-  @include breakpoint($x-large) {
-    max-width: $max-width;
+  @include layout.breakpoint(variables.$x-large) {
+    max-width: variables.$max-width;
   }
 }
 
@@ -36,15 +41,15 @@ body {
 }
 
 .page {
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     float: right;
-    width: calc(100% - #{$right-sidebar-width-narrow});
-    padding-right: $right-sidebar-width-narrow;
+    width: calc(100% - #{variables.$right-sidebar-width-narrow});
+    padding-right: variables.$right-sidebar-width-narrow;
   }
 
-  @include breakpoint($x-large) {
-    width: calc(100% - #{$right-sidebar-width});
-    padding-right: $right-sidebar-width;
+  @include layout.breakpoint(variables.$x-large) {
+    width: calc(100% - #{variables.$right-sidebar-width});
+    padding-right: variables.$right-sidebar-width;
   }
 
   .page__inner-wrap {
@@ -73,7 +78,7 @@ body {
   line-height: 1.2;
 
   a {
-    color: mix(#fff, $primary-color, 40%); // default: $text-color;
+    color: color.mix(#fff, variables.$primary-color, 40%); // default: $text-color;
     // text-decoration: none;       // default: text-decoration: none;
   }
 
@@ -83,14 +88,14 @@ body {
 }
 
 .page__lead {
-  font-family: $global-font-family;
-  font-size: $type-size-4;
+  font-family: variables.$global-font-family;
+  font-size: variables.$type-size-4;
 }
 
 .page__content {
   h2 {
     padding-bottom: 0.5em;
-    border-bottom: 1px solid $border-color;
+    border-bottom: 1px solid variables.$border-color;
   }
 
 	h1, h2, h3, h4, h5, h6 {
@@ -118,13 +123,13 @@ body {
 
   /* paragraph indents */
   p {
-    margin: 0 0 $indent-var;
+    margin: 0 0 variables.$indent-var;
 
     /* sibling indentation*/
-    @if $paragraph-indent == true {
+    @if variables.$paragraph-indent == true {
       & + p {
-        text-indent: $indent-var;
-        margin-top: -($indent-var);
+        text-indent: variables.$indent-var;
+        margin-top: -(variables.$indent-var);
       }
     }
   }
@@ -143,8 +148,8 @@ body {
     padding-top: 0.1rem;
     padding-bottom: 0.1rem;
     font-size: 0.8em;
-    background: $code-background-color;
-    border-radius: $border-radius;
+    background: variables.$code-background-color;
+    border-radius: variables.$border-radius;
 
     &::before,
     &::after {
@@ -155,18 +160,18 @@ body {
 
   dt {
     margin-top: 1em;
-    font-family: $sans-serif;
+    font-family: variables.$sans-serif;
     font-weight: bold;
   }
 
   dd {
     margin-left: 1em;
-    font-family: $sans-serif;
-    font-size: $type-size-6;
+    font-family: variables.$sans-serif;
+    font-size: variables.$type-size-6;
   }
 
   .small {
-    font-size: $type-size-6;
+    font-size: variables.$type-size-6;
   }
 
   /* blockquote citations */
@@ -179,9 +184,9 @@ body {
 .page__hero {
   position: relative;
   margin-bottom: 2em;
-  @include clearfix;
-  -webkit-animation: $intro-transition;
-  animation: $intro-transition;
+  @include mixins.clearfix;
+  -webkit-animation: variables.$intro-transition;
+  animation: variables.$intro-transition;
   -webkit-animation-delay: 0.25s;
   animation-delay: 0.25s;
 
@@ -189,12 +194,12 @@ body {
     position: relative;
     margin-bottom: 2em;
     padding: 3em 0;
-    @include clearfix;
+    @include mixins.clearfix;
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    -webkit-animation: $intro-transition;
-    animation: $intro-transition;
+    -webkit-animation: variables.$intro-transition;
+    animation: variables.$intro-transition;
     -webkit-animation-delay: 0.25s;
     animation-delay: 0.25s;
 
@@ -206,8 +211,8 @@ body {
       padding-left: 1em;
       padding-right: 1em;
 
-      @include breakpoint($x-large) {
-        max-width: $x-large;
+      @include layout.breakpoint(variables.$x-large) {
+        max-width: variables.$x-large;
       }
     }
 
@@ -220,14 +225,14 @@ body {
     }
 
     .page__lead {
-      max-width: $medium;
+      max-width: variables.$medium;
     }
 
     .page__title {
-      font-size: $type-size-2;
+      font-size: variables.$type-size-2;
 
-      @include breakpoint($small) {
-        font-size: $type-size-1;
+      @include layout.breakpoint(variables.$small) {
+        font-size: variables.$type-size-1;
       }
     }
   }
@@ -246,15 +251,15 @@ body {
   margin: 0 auto;
   padding: 2px 5px;
   color: #fff;
-  font-family: $caption-font-family;
-  font-size: $type-size-7;
+  font-family: variables.$caption-font-family;
+  font-size: variables.$type-size-7;
   background: #000;
   text-align: right;
   z-index: 5;
   opacity: 0.5;
-  border-radius: $border-radius 0 0 0;
+  border-radius: variables.$border-radius 0 0 0;
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     padding: 5px 10px;
   }
 
@@ -271,9 +276,9 @@ body {
 .page__share {
   margin-top: 2em;
   padding-top: 1em;
-  border-top: 1px solid $border-color;
+  border-top: 1px solid variables.$border-color;
 
-  @include breakpoint(max-width $small) {
+  @include layout.breakpoint(variables.$small, max-width) {
     .btn span {
       border: 0;
       clip: rect(0 0 0 0);
@@ -289,7 +294,7 @@ body {
 
 .page__share-title {
   margin-bottom: 5px;
-  font-size: $type-size-6;
+  font-size: variables.$type-size-6;
   text-transform: uppercase;
 }
 
@@ -299,9 +304,9 @@ body {
 
 .page__meta {
   margin-top: 2em;
-  color: $muted-text-color;
-  font-family: $sans-serif;
-  font-size: $type-size-6;
+  color: variables.$muted-text-color;
+  font-family: variables.$sans-serif;
+  font-size: variables.$type-size-6;
 
   p {
     margin: 0;
@@ -315,7 +320,7 @@ body {
 .page__meta-title {
   margin-top: 1px;
   margin-bottom: 10px;
-  font-size: $type-size-6;
+  font-size: variables.$type-size-6;
   // text-transform: uppercase;
 }
 
@@ -346,12 +351,12 @@ body {
   margin-bottom: 8px;
   padding: 5px 10px;
   text-decoration: none;
-  border: 1px solid mix(#000, $border-color, 25%);
-  border-radius: $border-radius;
+  border: 1px solid color.mix(#000, variables.$border-color, 25%);
+  border-radius: variables.$border-radius;
 
   &:hover {
     text-decoration: none;
-    color: mix(#ffffff, $text-color, 40%); /* 커서 댈 때 색깔 */
+    color: color.mix(#ffffff, variables.$text-color, 40%); /* 커서 댈 때 색깔 */
   }
 }
 
@@ -360,7 +365,7 @@ body {
   padding-bottom: 1em;
 
   &:not(:last-child) {
-    border-bottom: solid 1px $border-color;
+    border-bottom: solid 1px variables.$border-color;
   }
 
   .archive__item-title {
@@ -379,11 +384,11 @@ body {
 
 .taxonomy__title {
   margin-bottom: 0.5em;
-  color: $muted-text-color;
+  color: variables.$muted-text-color;
 }
 
 .taxonomy__count {
-  color: $muted-text-color;
+  color: variables.$muted-text-color;
 }
 
 .taxonomy__index {
@@ -395,7 +400,7 @@ body {
   font-size: 0.75em;
   list-style: none;
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     grid-template-columns: repeat(3, 1fr);
   }
 
@@ -409,14 +414,14 @@ body {
     justify-content: space-between;
     color: inherit;
     text-decoration: none;
-    border-bottom: 1px solid $border-color;
+    border-bottom: 1px solid variables.$border-color;
   }
 }
 
 .back-to-top {
   display: block;
   clear: both;
-  color: $muted-text-color;
+  color: variables.$muted-text-color;
   font-size: 0.6em;
   text-transform: uppercase;
   text-align: right;
@@ -439,14 +444,14 @@ body {
   margin-top: 2rem;
   margin-bottom: 10px;
   padding-top: 2rem;
-  font-size: $type-size-6;
-  border-top: 1px solid $border-color;
+  font-size: variables.$type-size-6;
+  border-top: 1px solid variables.$border-color;
   text-transform: uppercase;
 }
 
 .page__comments-form {
-  -webkit-transition: $global-transition;
-  transition: $global-transition;
+  -webkit-transition: variables.$global-transition;
+  transition: variables.$global-transition;
 
   &.disabled {
     input,
@@ -463,11 +468,11 @@ body {
 }
 
 .comment {
-  @include clearfix();
+  @include mixins.clearfix();
   margin: 1em 0;
 
   &:not(:last-child) {
-    border-bottom: 1px solid $border-color;
+    border-bottom: 1px solid variables.$border-color;
   }
 }
 
@@ -476,7 +481,7 @@ body {
   width: 60px;
   height: 60px;
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     width: 100px;
     height: 100px;
   }
@@ -487,11 +492,11 @@ body {
   height: 40px;
   border-radius: 50%;
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     width: 80px;
     height: 80px;
     padding: 5px;
-    border: 1px solid $border-color;
+    border: 1px solid variables.$border-color;
   }
 }
 
@@ -499,7 +504,7 @@ body {
   float: right;
   width: calc(100% - 60px);
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     width: calc(100% - 100px);
   }
 }
@@ -526,19 +531,19 @@ body {
    ========================================================================== */
 
 .page__related {
-  @include clearfix();
+  @include mixins.clearfix();
   float: left;
   margin-top: 2em;
   padding-top: 1em;
-  border-top: 1px solid $border-color;
+  border-top: 1px solid variables.$border-color;
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     float: right;
-    width: calc(100% - #{$right-sidebar-width-narrow});
+    width: calc(100% - #{variables.$right-sidebar-width-narrow});
   }
 
-  @include breakpoint($x-large) {
-    width: calc(100% - #{$right-sidebar-width});
+  @include layout.breakpoint(variables.$x-large) {
+    width: calc(100% - #{variables.$right-sidebar-width});
   }
 
   a {
@@ -553,7 +558,7 @@ body {
 
 .page__related-title {
   margin-bottom: 10px;
-  font-size: $type-size-6;
+  font-size: variables.$type-size-6;
   text-transform: uppercase;
 }
 
@@ -563,21 +568,21 @@ body {
 
 .wide {
   .page {
-    @include breakpoint($large) {
+    @include layout.breakpoint(variables.$large) {
       padding-right: 0;
     }
 
-    @include breakpoint($x-large) {
+    @include layout.breakpoint(variables.$x-large) {
       padding-right: 0;
     }
   }
 
   .page__related {
-    @include breakpoint($large) {
+    @include layout.breakpoint(variables.$large) {
       padding-right: 0;
     }
 
-    @include breakpoint($x-large) {
+    @include layout.breakpoint(variables.$x-large) {
       padding-right: 0;
     }
   }

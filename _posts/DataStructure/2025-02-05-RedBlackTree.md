@@ -20,7 +20,7 @@ order : 1100
 삽입 및 삭제 연산 후에도 트리의 균형을 유지하는 특성을 가집니다.  
 탐색, 삽입, 삭제 연산이 평균 및 최악의 경우에도 $O(log N)$의 시간 복잡도를 가집니다.
 
-![Red-Black_Tree]({{site.url}}/images/cpp\DataStructure\2025-02-05-RedBlackTree\Red-Black_Tree.PNG)
+![Red-Black_Tree]({{site.url}}/images/cpp/DataStructure/2025-02-05-RedBlackTree/Red-Black_Tree.PNG)
 
 ## 특징
 
@@ -44,13 +44,13 @@ order : 1100
 
 만약 삽입된 노드의 부모가 검은색일 경우 트리 규칙이 깨지지 않으므로 그대로 둡니다.
 
-![Red-Black_Tree_Insert]({{site.url}}/images/cpp\DataStructure\2025-02-05-RedBlackTree\Red-Black_Tree_Insert.PNG)
+![Red-Black_Tree_Insert]({{site.url}}/images/cpp/DataStructure/2025-02-05-RedBlackTree/Red-Black_Tree_Insert.PNG)
 
 이 경우 빨간색 노드가 2번 연속으로 나타나 빨간색 노드의 자식이 항상 검은색이어야한다는 규칙에서 벗어나게 됩니다.
 
 이러한 `Double Red` 문제를 해결하기 위해 2가지 방법이 있습니다.
 
-![Red-Black_Tree_DoubleRed]({{site.url}}/images/cpp\DataStructure\2025-02-05-RedBlackTree\Red-Black_Tree_DoubleRed.PNG)
+![Red-Black_Tree_DoubleRed]({{site.url}}/images/cpp/DataStructure/2025-02-05-RedBlackTree/Red-Black_Tree_DoubleRed.PNG)
 
 조상 노드를G(Grand Parent), 부모 노드를 P(Parent), 삼촌 노드를 U(Uncle), 새로 삽입할 노드를 N(New)라고 하겠습니다.
 
@@ -69,16 +69,16 @@ order : 1100
 
 부모 노드가 왼쪽 자식을 가지는 경우로, 조부모, 부모, 삽입된 노드가 모두 왼쪽 방향(Left Rotation)으로 일직선이라면 수행됩니다.
 
-![Red-Black_Tree_Single_Rotation]({{site.url}}/images/cpp\DataStructure\2025-02-05-RedBlackTree\Red-Black_Tree_Single_Rotation.PNG)
+![Red-Black_Tree_Single_Rotation]({{site.url}}/images/cpp/DataStructure/2025-02-05-RedBlackTree/Red-Black_Tree_Single_Rotation.PNG)
 
 영상으로는 다음과 같습니다.
 
-![Red-Black_Tree_Single_Rotation2]({{site.url}}/images/cpp\DataStructure\2025-02-05-RedBlackTree\Red-Black_Tree_Single_Rotation2.gif)
+![Red-Black_Tree_Single_Rotation2]({{site.url}}/images/cpp/DataStructure/2025-02-05-RedBlackTree/Red-Black_Tree_Single_Rotation2.gif)
 
 이중 회전은 트리가 일직선이 아닌 지그재그(꺾인)인 형태일 때 수행됩니다.  
 한 번의 회전만으로 균형을 맞출 수 없을 때 두 번의 회전을 수행하는 방식입니다.
 
-![Red-Black_Tree_Double_Rotation]({{site.url}}/images/cpp\DataStructure\2025-02-05-RedBlackTree\Red-Black_Tree_Double_Rotation.PNG)
+![Red-Black_Tree_Double_Rotation]({{site.url}}/images/cpp/DataStructure/2025-02-05-RedBlackTree/Red-Black_Tree_Double_Rotation.PNG)
 
 ### Recoloring
 
@@ -87,7 +87,7 @@ order : 1100
 
 부모와 삼촌을 검은색으로 변경하고, 조부모를 빨간색으로 변경합니다.
 
-![Red-Black_Tree_Recoloring]({{site.url}}/images/cpp\DataStructure\2025-02-05-RedBlackTree\Red-Black_Tree_Recoloring.PNG)
+![Red-Black_Tree_Recoloring]({{site.url}}/images/cpp/DataStructure/2025-02-05-RedBlackTree/Red-Black_Tree_Recoloring.PNG)
 
 ## 데이터 삭제
 

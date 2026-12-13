@@ -1,0 +1,22 @@
+@use "sass:math";
+
+@mixin breakpoint($width, $feature: min-width) {
+  @media (#{$feature}: math.div($width, 16px) * 1em) {
+    @content;
+  }
+}
+
+// Susy's equal-width grid uses quarter-column gutters, including one before a fractional column.
+$-gutter-width: 0.25;
+
+@function -grid-width($columns) {
+  @return $columns + (math.ceil($columns) - 1) * $-gutter-width;
+}
+
+@function span($columns, $total-columns) {
+  @return math.percentage(math.div(-grid-width($columns), -grid-width($total-columns)));
+}
+
+@function gutter($total-columns) {
+  @return math.percentage(math.div($-gutter-width, -grid-width($total-columns)));
+}

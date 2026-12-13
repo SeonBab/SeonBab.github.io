@@ -1,3 +1,7 @@
+@use "mixins";
+@use "variables";
+@use "layout";
+
 /* ==========================================================================
    SIDEBAR
    ========================================================================== */
@@ -7,7 +11,7 @@
    ========================================================================== */
 
 .sidebar {
-  @include clearfix();
+  @include mixins.clearfix();
   // @include breakpoint(max-width $large) {
   //   /* fix z-index order of follow links */
   //   position: relative;
@@ -16,9 +20,9 @@
   //   transform: translate3d(0, 0, 0);
   // }
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     float: left;
-    width: calc(#{$right-sidebar-width-narrow} - 1em);
+    width: calc(#{variables.$right-sidebar-width-narrow} - 1em);
     opacity: 0.75;
     -webkit-transition: opacity 0.2s ease-in-out;
     transition: opacity 0.2s ease-in-out;
@@ -32,12 +36,12 @@
       /* calculate height of nav list
          viewport height - nav height - masthead x-padding
       */
-      max-height: calc(100vh - #{$nav-height} - 2em);
+      max-height: calc(100vh - #{variables.$nav-height} - 2em);
     }
   }
 
-  @include breakpoint($x-large) {
-    width: calc(#{$right-sidebar-width} - 1em);
+  @include layout.breakpoint(variables.$x-large) {
+    width: calc(#{variables.$right-sidebar-width} - 1em);
   }
 
   > * {
@@ -51,13 +55,13 @@
   h5,
   h6 {
     margin-bottom: 0;
-    font-family: $sans-serif-narrow;
+    font-family: variables.$sans-serif-narrow;
   }
 
   p,
   li {
-    font-family: $sans-serif;
-    font-size: $type-size-6;
+    font-family: variables.$sans-serif;
+    font-size: variables.$type-size-6;
     line-height: 1.5;
   }
 
@@ -74,17 +78,17 @@
 .sidebar__right {
   margin-bottom: 1em;
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     position: absolute;
     top: 0;
     right: 0;
-    width: $right-sidebar-width-narrow;
-    margin-right: -1 * $right-sidebar-width-narrow;
+    width: variables.$right-sidebar-width-narrow;
+    margin-right: -1 * variables.$right-sidebar-width-narrow;
     padding-left: 1em;
     z-index: 10;
 
     &.sticky {
-      @include clearfix();
+      @include mixins.clearfix();
       position: -webkit-sticky;
       position: sticky;
       top: 2em;
@@ -99,20 +103,20 @@
     }
   }
 
-  @include breakpoint($x-large) {
-    width: $right-sidebar-width;
-    margin-right: -1 * $right-sidebar-width;
+  @include layout.breakpoint(variables.$x-large) {
+    width: variables.$right-sidebar-width;
+    margin-right: -1 * variables.$right-sidebar-width;
   }
 }
 
 .splash .sidebar__right {
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     position: relative;
     float: right;
     margin-right: 0;
   }
 
-  @include breakpoint($x-large) {
+  @include layout.breakpoint(variables.$x-large) {
     margin-right: 0;
   }
 }
@@ -127,7 +131,7 @@
   width: 36px;
   height: 36px;
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     display: block;
     width: auto;
     height: auto;
@@ -137,9 +141,9 @@
     max-width: 110px;
     border-radius: 50%;
 
-    @include breakpoint($large) {
+    @include layout.breakpoint(variables.$large) {
       padding: 5px;
-      border: 1px solid $border-color;
+      border: 1px solid variables.$border-color;
     }
   }
 }
@@ -151,7 +155,7 @@
   padding-right: 25px;
   line-height: 1;
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     display: block;
     width: 100%;
     padding-left: 0;
@@ -167,20 +171,20 @@
 .author__name {
   margin: 0;
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     margin-top: 10px;
     margin-bottom: 10px;
   }
 }
 .sidebar .author__name {
-  font-family: $sans-serif;
-  font-size: $type-size-5;
+  font-family: variables.$sans-serif;
+  font-size: variables.$type-size-5;
 }
 
 .author__bio {
   margin: 0;
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     margin-top: 10px;
     margin-bottom: 20px;
   }
@@ -190,7 +194,7 @@
   position: relative;
   display: table-cell;
   vertical-align: middle;
-  font-family: $sans-serif;
+  font-family: variables.$sans-serif;
   z-index: 20;
   cursor: pointer;
 
@@ -206,7 +210,7 @@
     }
   }
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     display: block;
   }
 
@@ -232,7 +236,7 @@
       }
     }
 
-    @include breakpoint($large) {
+    @include layout.breakpoint(variables.$large) {
       display: none;
     }
   }
@@ -245,9 +249,9 @@
   margin-top: 15px;
   padding: 10px;
   list-style-type: none;
-  border: 1px solid $border-color;
-  border-radius: $border-radius;
-  background: $background-color;
+  border: 1px solid variables.$border-color;
+  border-radius: variables.$border-radius;
+  background: variables.$background-color;
   box-shadow: 0 2px 4px 0 rgba(#000, 0.16), 0 2px 10px 0 rgba(#000, 0.12);
   cursor: default;
 
@@ -255,7 +259,7 @@
     display: block;
   }
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     display: block;
     position: relative;
     margin: 0;
@@ -274,10 +278,10 @@
     width: 0;
     border-style: solid;
     border-width: 0 10px 10px;
-    border-color: $border-color transparent;
+    border-color: variables.$border-color transparent;
     z-index: 0;
 
-    @include breakpoint($large) {
+    @include layout.breakpoint(variables.$large) {
       display: none;
     }
   }
@@ -291,10 +295,10 @@
     width: 0;
     border-style: solid;
     border-width: 0 10px 10px;
-    border-color: $background-color transparent;
+    border-color: variables.$background-color transparent;
     z-index: 1;
 
-    @include breakpoint($large) {
+    @include layout.breakpoint(variables.$large) {
       display: none;
     }
   }
@@ -315,11 +319,11 @@
     padding-top: 2px;
     padding-bottom: 2px;
     color: inherit;
-    font-size: $type-size-5;
+    font-size: variables.$type-size-5;
     text-decoration: none;
 
     &:hover {
-      color: $link-color-hover;
+      color: variables.$link-color-hover;
       text-decoration: underline;
     }
   }
@@ -332,7 +336,7 @@
 .wide .sidebar__right {
   margin-bottom: 1em;
 
-  @include breakpoint($large) {
+  @include layout.breakpoint(variables.$large) {
     position: initial;
     top: initial;
     right: initial;
@@ -346,7 +350,7 @@
     }
   }
 
-  @include breakpoint($x-large) {
+  @include layout.breakpoint(variables.$x-large) {
     width: initial;
     margin-right: initial;
   }

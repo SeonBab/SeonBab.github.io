@@ -27,9 +27,9 @@ order : 200000
 ## next_permutation & prev_permutation
 
 `next_permutation`함수와 `prev_permutation`함수는 순열 생성 함수입니다.  
-해당 함수를 사용하기 위해서는 원본 데이터가 정렬된 상태여야 합니다.
+현재 순열에서 다음 또는 이전 순열로 이동할 수 있습니다. 모든 순열을 순서대로 열거하려면 `next_permutation`은 오름차순, `prev_permutation`은 내림차순에서 시작합니다.
 
-한 번 호출될 때 $O(n)$, 모든 순열을 생성하려면 $O(n!)$의 시간 복잡도를 가집니다.
+한 번의 호출은 $O(n)$입니다. 서로 다른 원소 $n$개의 순열은 $n!$개이며, 예제처럼 각 순열의 원소를 모두 출력하는 데에는 $\Theta(n \cdot n!)$이 걸립니다.
 
 `next_permutation`함수는 주어진 범위를 사전순(lexicographical)으로 다음 순열로 바꿔줍니다.  
 `prev_permutation`함수는 주어진 범위를 사전순으로 이전 순열로 바꿔줍니다.
@@ -155,9 +155,9 @@ int main()
 
 ## nth_element
 
-`nth_element`함수는 주어진 범위에서 `n`번째 원소를 찾고, 이를 기준으로 왼쪽은 `n`번째보다 작은 원소들, 오른쪽은 `n`번째보다 큰 원소들로 부분 정렬을 수행합니다.
+`nth_element`는 전체 범위를 정렬했을 때 `nth` 위치에 올 원소를 그 위치에 놓습니다. 기본 오름차순 비교에서 왼쪽 값은 그 원소 이하이고, 오른쪽 값은 그 원소 이상입니다. 같은 값은 양쪽에 놓일 수 있으며, 각 구간의 내부 순서는 보장되지 않습니다.
 
-평균 적으로 $O(n)$, 최악의 경우 $O(n^2)$의 시간 복잡도를 가집니다.
+아래의 비병렬 오버로드에 대해 C++ 표준은 평균 $O(n)$을 요구합니다.
 
 ```cpp
 void std::nth_element(RandomIt first, RandomIt nth, RandomIt last);
