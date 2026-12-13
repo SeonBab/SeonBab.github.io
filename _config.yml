@@ -285,6 +285,10 @@ compress_html:
 
 # Defaults
 defaults:
+  - scope:
+      path: "google56b3acb35ebe01d8.html"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""
